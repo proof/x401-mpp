@@ -1,0 +1,80 @@
+{
+  "name": "@proof.com/x401-mppx",
+  "version": "0.1.0",
+  "description": "x401 identity proofs for mppx routes: agents pay with MPP and prove who they are with x401.",
+  "keywords": [
+    "x401",
+    "mpp",
+    "mppx",
+    "Machine Payment Protocol",
+    "Verifiable Presentation",
+    "OID4VP",
+    "Agent",
+    "Verifier",
+    "Proof",
+    "Proof.com"
+  ],
+  "homepage": "https://github.com/proof/x401-mppx",
+  "bugs": "https://github.com/proof/x401-mppx/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/proof/x401-mppx.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Jeremie Charrier <jeremie.charrier@proof.com>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check-all": "yarn format && yarn lint && yarn typecheck && yarn test && yarn publint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "prepare": "npm run build",
+    "publint": "publint --pack npm",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@proof.com/x401-node": "^0.3.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "eslint": "^10.5.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "mppx": "^0.22.2",
+    "prettier": "^3.8.4",
+    "prettier-plugin-packagejson": "^3.0.2",
+    "publint": "^0.3.21",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.0"
+  },
+  "peerDependencies": {
+    "mppx": ">=0.22.1"
+  },
+  "packageManager": "yarn@4.17.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
