@@ -74,8 +74,8 @@ export type ProverConfig = {
   /** Origins that may receive a proof. */
   readonly scope: readonly string[];
   /**
-   * Presents the credential `requirement` asks for. Returns the wallet's `result`, such as from
-   * `navigator.credentials.get`, or the `resultUri` where the server reads it.
+   * Presents the credential `requirement` asks for. Returns the credential as `result`, such as
+   * from `navigator.credentials.get`, or the `resultUri` where the server reads it.
    */
   readonly present: (parameters: {
     /** The Challenge the client selected and pays. */

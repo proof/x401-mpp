@@ -13,9 +13,9 @@ from `mppx/identity`.
    proof is bound to the Challenge `id`, used as the OpenID4VP nonce, and nothing else.
 2. **Credentials stay out.** Composing or signing OpenID4VP requests and verifying presentations
    belong to the consumer's `request` and `verify`. Do not add `@proof.com/proof-vc-server`,
-   `jose` or `@sd-jwt/*`. `src/` works with any Issuer and any wallet: signed and unsigned
-   OpenID4VP requests, inline results and results by reference. Proof Digital IDs and the Proof
-   Cloud Wallet appear in the README's "Use Proof Digital IDs" section only.
+   `jose` or `@sd-jwt/*`. `src/` works with any digital credential request: signed and unsigned
+   OpenID4VP requests, credentials inline and by reference. Proof Digital IDs and the Proof Cloud
+   Wallet appear in the README's "Use Proof Digital IDs" section only.
 3. **Import mppx through its public entries only** (`mppx`, `mppx/identity`). Never copy mppx
    internals.
 4. **Web standard only in `src/`.** `Request`, `Response`, `Headers`, `atob`, `TextDecoder`. No

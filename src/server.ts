@@ -16,7 +16,7 @@ import type { CredentialRequest, MaybePromise } from "./types.ts";
  *   `id`; anything else is a 401 with a `PROOF-RESULT`, and nothing settles.
  *
  * `verify` must accept a presentation once only, and must read a `credential_result_uri` only
- * from the wallet provider's host. Set the route's `expires` to the time a user needs to
+ * from a host it trusts. Set the route's `expires` to the time a user needs to
  * approve: a Challenge lasts 5 minutes by default.
  *
  * @example
