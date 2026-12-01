@@ -1,16 +1,13 @@
 {
   "name": "@proof.com/x401-mpp",
   "version": "0.1.0",
-  "description": "x401 identity proofs for mppx routes: agents pay with MPP and prove who they are with x401.",
+  "description": "x401 identity extension for mppx.",
   "keywords": [
     "x401",
-    "mpp",
     "mppx",
-    "Machine Payment Protocol",
+    "MPP",
     "Verifiable Presentation",
     "OID4VP",
-    "Agent",
-    "Verifier",
     "Proof",
     "Proof.com"
   ],

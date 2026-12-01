@@ -93,7 +93,7 @@ export class ProofRequestError extends Error {
   override readonly name = "ProofRequestError";
 }
 
-/** Returns the request of a `PROOF-REQUEST` whose signed nonce is `nonce`. */
+/** Returns the request of a `PROOF-REQUEST` whose nonce is `nonce`. */
 function requirementFor(
   proofRequest: string | null,
   nonce: string,
@@ -103,15 +103,19 @@ function requirementFor(
     const { requests } = agent.getDigitalCredentialRequest(
       agent.decodePayload(proofRequest),
     );
-    return requests.find((entry) => nonceOf(entry.data.request) === nonce);
+    return requests.find((entry) => nonceOf(entry.data) === nonce);
   } catch {
     return undefined;
   }
 }
 
-/** Reads the `nonce` claim of a signed OpenID4VP request (a JWT). */
-function nonceOf(request: unknown): unknown {
-  const claims = String(request).split(".")[1];
+/**
+ * Reads the nonce of an OpenID4VP request: the `nonce` parameter of an unsigned request, or the
+ * `nonce` claim of a signed request (`request`, a JWT).
+ */
+function nonceOf(data: CredentialRequest["data"]): unknown {
+  if (typeof data.nonce === "string") return data.nonce;
+  const claims = String(data.request).split(".")[1];
   if (claims === undefined) return undefined;
   const bytes = Uint8Array.from(
     atob(claims.replace(/-/g, "+").replace(/_/g, "/")),
