@@ -1,4 +1,4 @@
-# @proof.com/x401-mppx - AI Assistant Guide
+# @proof.com/x401-mpp - AI Assistant Guide
 
 ESM TypeScript library: the x401 identity extension for mppx (https://github.com/wevm/mppx). A
 server payment check adds one `PROOF-REQUEST` to a `402`, with one request for each payment

@@ -1,5 +1,5 @@
 {
-  "name": "@proof.com/x401-mppx",
+  "name": "@proof.com/x401-mpp",
   "version": "0.1.0",
   "description": "x401 identity proofs for mppx routes: agents pay with MPP and prove who they are with x401.",
   "keywords": [
@@ -14,11 +14,11 @@
     "Proof",
     "Proof.com"
   ],
-  "homepage": "https://github.com/proof/x401-mppx",
-  "bugs": "https://github.com/proof/x401-mppx/issues",
+  "homepage": "https://github.com/proof/x401-mpp",
+  "bugs": "https://github.com/proof/x401-mpp/issues",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/proof/x401-mppx.git"
+    "url": "git+ssh://git@github.com/proof/x401-mpp.git"
   },
   "license": "Apache-2.0",
   "author": "Jeremie Charrier <jeremie.charrier@proof.com>",

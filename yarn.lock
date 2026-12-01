@@ -204,9 +204,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@proof.com/x401-mppx@workspace:.":
+"@proof.com/x401-mpp@workspace:.":
   version: 0.0.0-use.local
-  resolution: "@proof.com/x401-mppx@workspace:."
+  resolution: "@proof.com/x401-mpp@workspace:."
   dependencies:
     "@proof.com/x401-node": "npm:^0.3.4"
     "@types/node": "npm:^24.13.2"

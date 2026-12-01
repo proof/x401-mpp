@@ -1,6 +1,6 @@
-# x401-mppx
+# x401-mpp
 
-x401-mppx lets your [mppx](https://github.com/wevm/mppx) route require proof of identity from the agent that pays it.
+x401-mpp lets your [mppx](https://github.com/wevm/mppx) route require proof of identity from the agent that pays it.
 
 When an agent requests the route, the server answers `402` with the MPP payment Challenge and an
 [x401](https://x401.proof.com/spec/latest/) proof request bound to that Challenge. The user presents
@@ -24,7 +24,7 @@ To present the credential on the agent side, use [x401-agent](https://github.com
 ## Installation
 
 ```sh
-npm install @proof.com/x401-mppx mppx
+npm install @proof.com/x401-mpp mppx
 ```
 
 `mppx` 0.22.1 or later is required.
@@ -36,7 +36,7 @@ one payment Challenge, with the Challenge `id` as nonce. `verify` checks the pre
 the nonce it is bound to.
 
 ```ts
-import * as X401 from "@proof.com/x401-mppx";
+import * as X401 from "@proof.com/x401-mpp";
 import { Mppx, tempo } from "mppx/server";
 
 const proof = X401.Server.paymentCheck({
@@ -77,7 +77,7 @@ the route answers `200` with a `Payment-Receipt`:
 transaction data, and check that the presented credential names the paid Challenge:
 
 ```ts
-import * as X401 from "@proof.com/x401-mppx";
+import * as X401 from "@proof.com/x401-mpp";
 import { DC_API_PROTOCOL, verifier as x401 } from "@proof.com/x401-node";
 import {
   agentsTrustListUrl,
@@ -160,7 +160,7 @@ user approves the request in their Proof Cloud Wallet:
 
 ```ts
 import { awaitPresentation, createPresentation } from "@proof.com/x401-agent";
-import * as X401 from "@proof.com/x401-mppx";
+import * as X401 from "@proof.com/x401-mpp";
 import { Mppx, tempo } from "mppx/client";
 import { privateKeyToAccount } from "viem/accounts";
 

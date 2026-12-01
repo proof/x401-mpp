@@ -7,7 +7,7 @@
 
 ## Design Principles
 
-`@proof.com/x401-mppx` is the thinnest possible x401 extension for mppx:
+`@proof.com/x401-mpp` is the thinnest possible x401 extension for mppx:
 
 - **Spec-minimal.** It adds the `PROOF-REQUEST` to the `402`, binds the proof to the paid Challenge
   and verifies the `PROOF-RESPONSE` before settlement. No defaults, no checks beyond the x401 spec
