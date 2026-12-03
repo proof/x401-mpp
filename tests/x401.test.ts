@@ -30,6 +30,15 @@ const nonceOfRequest = (request: unknown) =>
   JSON.parse(
     Buffer.from(String(request).split(".")[1]!, "base64url").toString(),
   ).nonce as string;
+const unsignedRequest = (nonce: string): X401.CredentialRequest => ({
+  protocol: "openid4vp-v1-unsigned",
+  data: {
+    response_type: "vp_token",
+    response_mode: "dc_api",
+    nonce,
+    dcql_query: { credentials: [{ id: "id", format: "dc+sd-jwt" }] },
+  },
+});
 
 /** A wallet whose results are read once, like Proof's `credential_result_uri`. */
 function wallet(nonceOf: (nonce: string) => string = (nonce) => nonce) {
@@ -50,6 +59,7 @@ function setup(
     expires?: string;
     present?: Present | false;
     slowCredential?: boolean;
+    unsigned?: boolean;
     wallet?: ReturnType<typeof wallet>;
   } = {},
 ) {
@@ -69,10 +79,13 @@ function setup(
       },
     });
   const proof = X401.Server.paymentCheck({
-    request: ({ challenge }) => ({
-      protocol: "openid4vp-v1-signed",
-      data: { request: signedRequest(challenge.id) },
-    }),
+    request: ({ challenge }) =>
+      options.unsigned
+        ? unsignedRequest(challenge.id)
+        : {
+            protocol: "openid4vp-v1-signed",
+            data: { request: signedRequest(challenge.id) },
+          },
     verify({ proofResponse }) {
       const artifact = verifier.decodeResultArtifact(proofResponse);
       if (artifact.credential_result)
@@ -192,6 +205,25 @@ describe("x401 bound to the payment Challenge", () => {
     );
     assert.equal(artifact.credential_result?.data, settled[0]);
     assert.equal(settled.length, 1);
+  });
+
+  test("an unsigned request carries the nonce as a parameter", async () => {
+    const { client, responses, settled } = setup({
+      present: async ({ requirement }) => ({
+        result: {
+          protocol: requirement.protocol,
+          data: String(requirement.data.nonce),
+        },
+      }),
+      unsigned: true,
+    });
+    const response = await client.fetch(url);
+    assert.equal(response.status, 200);
+    const [entry] = agent.decodePayload(
+      responses[0]!.headers.get(HEADER.PROOF_REQUEST)!,
+    ).credential_requirements.digital.requests;
+    assert.equal(entry?.protocol, "openid4vp-v1-unsigned");
+    assert.equal(entry?.data.nonce, settled[0]);
   });
 
   test("composed offers: one PROOF-REQUEST with a request for each Challenge", async () => {
