@@ -4,9 +4,10 @@
   "description": "x401 implementation for Machine Payments Protocol",
   "keywords": [
     "x401",
-    "mppx",
     "MPP",
-    "OID4VP"
+    "wallet",
+    "oid4vp",
+    "agentic"
   ],
   "homepage": "https://github.com/proof/x401-mpp",
   "bugs": "https://github.com/proof/x401-mpp/issues",
