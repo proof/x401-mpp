@@ -57,14 +57,13 @@ const proof = X401.Server.paymentCheck({
 });
 
 const mppx = Mppx.create({ secretKey, methods: [tempo({ recipient })] });
-const charge = mppx.charge({
-  amount: "1",
-  expires: new Date(Date.now() + 15 * 60_000).toISOString(),
-  identity: { payment: proof },
-});
 
 export async function route(request: Request): Promise<Response> {
-  const result = await charge(request);
+  const result = await mppx.charge({
+    amount: "1",
+    expires: new Date(Date.now() + 15 * 60_000).toISOString(),
+    identity: { payment: proof },
+  })(request);
   if (result.status === 402) return proof.challenge(result.challenge);
   return result.withReceipt(
     Response.json({ holder: result.identity?.get(proof) }),
@@ -81,7 +80,7 @@ the route answers `200` with a `Payment-Receipt`:
 ```
 
 `verifyPresentation` is the verification of your credential library. `verify` accepts a
-presentation once. Set the route's `expires` to the time a user needs to approve the request. A
+presentation once. Set `expires` on each request to the time a user needs to approve it. A
 Challenge lasts 5 minutes by default.
 
 ## Usage
