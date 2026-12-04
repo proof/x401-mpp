@@ -1,6 +1,6 @@
 {
   "name": "@proof.com/x401-mpp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "x401 implementation for Machine Payments Protocol",
   "keywords": [
     "x401",
