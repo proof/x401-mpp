@@ -52,10 +52,17 @@ function wallet(nonceOf: (nonce: string) => string = (nonce) => nonce) {
   return { present, read: (uri: string) => results.delete(uri), results };
 }
 
+/** A 402 that lost its `PROOF-REQUEST` on the way, such as through a proxy. */
+function withoutProofRequest(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.delete(X401.Constants.requestHeader);
+  return new Response(response.body, { headers, status: response.status });
+}
+
 function setup(
   options: {
     composed?: boolean;
-    decorate?: boolean;
+    dropProofRequest?: boolean;
     expires?: string;
     present?: Present | false;
     slowCredential?: boolean;
@@ -128,9 +135,9 @@ function setup(
     const result = await charge(request);
     const response =
       result.status === 402
-        ? options.decorate === false
-          ? result.challenge
-          : await proof.challenge(result.challenge)
+        ? options.dropProofRequest
+          ? withoutProofRequest(result.challenge)
+          : result.challenge
         : result.withReceipt(
             Response.json({ holder: result.identity?.get(proof) ?? null }),
           );
@@ -297,7 +304,7 @@ describe("x401 bound to the payment Challenge", () => {
   });
 
   test("a 402 without its PROOF-REQUEST stops the client before it pays", async () => {
-    const { client, responses, settled } = setup({ decorate: false });
+    const { client, responses, settled } = setup({ dropProofRequest: true });
     await assert.rejects(client.fetch(url), X401.Client.ProofRequestError);
     assert.deepEqual(statuses(responses), [402]);
     assert.deepEqual(settled, []);

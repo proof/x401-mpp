@@ -212,7 +212,7 @@ __metadata:
     "@types/node": "npm:^24.13.2"
     eslint: "npm:^10.5.0"
     eslint-plugin-unused-imports: "npm:^4.4.1"
-    mppx: "npm:^0.22.2"
+    mppx: "npm:^0.22.7"
     prettier: "npm:^3.8.4"
     prettier-plugin-packagejson: "npm:^3.0.2"
     publint: "npm:^0.3.21"
@@ -220,7 +220,7 @@ __metadata:
     typescript-eslint: "npm:^8.74.0"
     viem: "npm:^2.58.6"
   peerDependencies:
-    mppx: ">=0.22.1"
+    mppx: ">=0.22.6"
   languageName: unknown
   linkType: soft
 
@@ -934,9 +934,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mppx@npm:^0.22.2":
-  version: 0.22.2
-  resolution: "mppx@npm:0.22.2"
+"mppx@npm:^0.22.7":
+  version: 0.22.7
+  resolution: "mppx@npm:0.22.7"
   dependencies:
     ox: "npm:0.14.65"
     structured-headers: "npm:2.1.0"
@@ -982,7 +982,7 @@ __metadata:
       optional: true
   bin:
     mppx: ./dist/bin.js
-  checksum: 10c0/d21ae3108a79b4fe5fc6aecec08fd1e5987e14c021d0dde741ac82ba9b3b848fe7e2228b0048e89caa2fd9e2f747e5382f90cff6b9caca4ad334ca5ed5311640
+  checksum: 10c0/feec0aa06e6d551b7f4ec2781dcdb79e2f2bae6ea9007c77fe94357ac3a3f3824c3ca55b871d4fa243bc1f3c5043599a004338d3214728d235b21d0744f63fe1
   languageName: node
   linkType: hard
 

@@ -1,6 +1,5 @@
 import { verifier as x401 } from "@proof.com/x401-node";
-import { Challenge } from "mppx";
-import type { Credential } from "mppx";
+import type { Challenge, Credential } from "mppx";
 import type * as Identity from "mppx/identity";
 
 import { Constants } from "./constants.ts";
@@ -9,7 +8,7 @@ import type { CredentialRequest, MaybePromise } from "./types.ts";
 /**
  * Creates a payment check that requires an x401 proof bound to the paid Challenge.
  *
- * - `challenge(response)` adds one `PROOF-REQUEST` to a 402, with one request, built by
+ * - mppx adds one `PROOF-REQUEST` to each 402 of the route, with one request, built by
  *   `request`, for each of its Payment Challenges. The request's nonce must be the Challenge `id`.
  * - On the paid retry, before settlement, `verify` gets the `PROOF-RESPONSE` and returns the
  *   nonce the presentation is bound to. The check is valid only when it is the paid Challenge's
@@ -26,13 +25,13 @@ import type { CredentialRequest, MaybePromise } from "./types.ts";
  *   verify: ({ proofResponse }) => verifyPresentation(proofResponse),
  * })
  * const result = await mppx.charge({ amount: '1', expires, identity: { payment: proof } })(request)
- * if (result.status === 402) return proof.challenge(result.challenge)
+ * if (result.status === 402) return result.challenge
  * result.identity?.get(proof)
  * ```
  */
 export function paymentCheck<value>(
   config: PaymentCheckConfig<value>,
-): PaymentCheck<value> {
+): Identity.PaymentCheck<value> {
   return {
     requires: [{ type: Constants.type }],
     headers: {
@@ -57,34 +56,22 @@ export function paymentCheck<value>(
         );
       return { status: "valid", value: verified.value };
     },
-    async challenge(response) {
-      if (response.status !== 402) return response;
+    async challenge({ challenges }) {
       const requests = await Promise.all(
-        Challenge.fromResponseList(response).map((challenge) =>
-          config.request({ challenge }),
-        ),
+        challenges.map((challenge) => config.request({ challenge })),
       );
-      const headers = new Headers(response.headers);
       // One x401 payload: the specification forbids several in one header.
-      headers.set(
-        Constants.requestHeader,
-        x401.encodePayload(
+      return {
+        [Constants.requestHeader]: x401.encodePayload(
           x401.buildPayload({
             credentialRequirements: { digital: { requests } },
             payment: { required: true },
           }),
         ),
-      );
-      return new Response(response.body, { headers, status: 402 });
+      };
     },
   };
 }
-
-/** An x401 payment check, with the function that adds its `PROOF-REQUEST` to a 402. */
-export type PaymentCheck<value> = Identity.PaymentCheck<value> & {
-  /** Returns a 402 with the `PROOF-REQUEST` of its Payment Challenges; other responses as is. */
-  challenge: (response: Response) => Promise<Response>;
-};
 
 /** Options of {@link paymentCheck}. */
 export type PaymentCheckConfig<value> = {
