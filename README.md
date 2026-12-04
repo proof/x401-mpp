@@ -31,7 +31,7 @@ request.
 npm install @proof.com/x401-mpp mppx
 ```
 
-`mppx` 0.22.1 or later is required.
+`mppx` 0.22.6 or later is required.
 
 ## Quickstart
 
@@ -64,7 +64,7 @@ export async function route(request: Request): Promise<Response> {
     expires: new Date(Date.now() + 15 * 60_000).toISOString(),
     identity: { payment: proof },
   })(request);
-  if (result.status === 402) return proof.challenge(result.challenge);
+  if (result.status === 402) return result.challenge;
   return result.withReceipt(
     Response.json({ holder: result.identity?.get(proof) }),
   );
@@ -274,8 +274,9 @@ console.log(response.status);
 | `request` | `({ challenge }) => CredentialRequest`                                                            | Returns the digital credential request for one Challenge, with `challenge.id` as nonce.                                                  |
 | `verify`  | `({ challenge, credential, proofResponse }) => { nonce, value } \| { error, error_description? }` | Verifies the `PROOF-RESPONSE` once. Returns the nonce the presentation is bound to and the value the route reads, or an x401 error code. |
 
-The check returns an `mppx` payment check with one more function, `challenge(response)`, which adds
-the `PROOF-REQUEST` to a `402` response. `result.identity.get(proof)` returns the `value` of `verify`.
+The check returns an `mppx` payment check. `mppx` adds its `PROOF-REQUEST` to each `402` of the route,
+also through the framework middlewares, `compose` and the proxy. `result.identity.get(proof)` returns
+the `value` of `verify`.
 
 `X401.Client.prover(config)`:
 
