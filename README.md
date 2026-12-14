@@ -200,7 +200,9 @@ const proof = X401.Server.paymentCheck({
     ) {
       return { error: "invalid_response" };
     }
-    const result = await fetch(credential_result_uri).then((r) => r.json());
+    const result = await fetch(credential_result_uri, {
+      redirect: "error",
+    }).then((r) => r.json());
     const presentation = await verifier.verifyVPToken({
       encodedVPToken: result.data.vp_token,
       aud: clientId,

@@ -197,10 +197,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@owf/identity-common@npm:^0.6.0":
-  version: 0.6.2
-  resolution: "@owf/identity-common@npm:0.6.2"
-  checksum: 10c0/1d279f5d088fd94ae3c492043674586bf10bd6344bd5a14a3dca7e2b922b45e09fd9ce88a42523e57c164e7a7c3098f9cac4b2e9f5d47d99766d97f0f7fcddc9
+"@owf/identity-common@npm:^0.9.0":
+  version: 0.9.0
+  resolution: "@owf/identity-common@npm:0.9.0"
+  dependencies:
+    zod: "npm:^4.6.7"
+  checksum: 10c0/e664c7fe9f22e3837ed75e9786c0076a94cd1846f5a70e80b7f6316bd63912b0a9a90629cdf2880629b72afc39d66bb2a8117ee880893b9ec2e0287e112a34fa
   languageName: node
   linkType: hard
 
@@ -208,7 +210,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@proof.com/x401-mpp@workspace:."
   dependencies:
-    "@proof.com/x401-node": "npm:^0.3.4"
+    "@proof.com/x401-node": "npm:^0.4.0"
     "@types/node": "npm:^24.13.2"
     eslint: "npm:^10.5.0"
     eslint-plugin-unused-imports: "npm:^4.4.1"
@@ -224,12 +226,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@proof.com/x401-node@npm:^0.3.4":
-  version: 0.3.4
-  resolution: "@proof.com/x401-node@npm:0.3.4"
+"@proof.com/x401-node@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@proof.com/x401-node@npm:0.4.0"
   dependencies:
-    "@owf/identity-common": "npm:^0.6.0"
-  checksum: 10c0/e8242a082221c0ac1e5c679ac48bfd71ab143d7959fd618597dfa327661d3b53e4df29220a2803bdf14cea142e95a82d47904f2d363ebf09f4360af8f72d1997
+    "@owf/identity-common": "npm:^0.9.0"
+  checksum: 10c0/25986f6fc714a5f1c7113dc1aac8312e1db4fb8d436dc39573b1613cf2e61f853da2019d5a1ea98d086234e8e3f7e9fba10fa3c5239bdfdee996719638819a36
   languageName: node
   linkType: hard
 
