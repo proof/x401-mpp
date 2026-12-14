@@ -97,7 +97,7 @@ function setup(
       const artifact = verifier.decodeResultArtifact(proofResponse);
       if (artifact.credential_result)
         return {
-          nonce: String(artifact.credential_result.data),
+          nonce: String(artifact.credential_result.data.vp_token),
           value: { name: "Grace" },
         };
       const uri = artifact.credential_result_uri!;
@@ -200,7 +200,7 @@ describe("x401 bound to the payment Challenge", () => {
       present: async ({ requirement }) => ({
         result: {
           protocol: requirement.protocol,
-          data: nonceOfRequest(requirement.data.request),
+          data: { vp_token: nonceOfRequest(requirement.data.request) },
         },
       }),
     });
@@ -210,7 +210,7 @@ describe("x401 bound to the payment Challenge", () => {
     const artifact = verifier.decodeResultArtifact(
       requests.at(-1)!.headers.get(HEADER.PROOF_RESPONSE)!,
     );
-    assert.equal(artifact.credential_result?.data, settled[0]);
+    assert.equal(artifact.credential_result?.data.vp_token, settled[0]);
     assert.equal(settled.length, 1);
   });
 
@@ -219,7 +219,7 @@ describe("x401 bound to the payment Challenge", () => {
       present: async ({ requirement }) => ({
         result: {
           protocol: requirement.protocol,
-          data: String(requirement.data.nonce),
+          data: { vp_token: String(requirement.data.nonce) },
         },
       }),
       unsigned: true,
